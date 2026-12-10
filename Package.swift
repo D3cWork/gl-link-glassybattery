@@ -7,7 +7,7 @@ let package = Package(
     name: "GlassyBatteryExtension",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/DecKirin/gl-link-extensions", branch: "main"),
+        .package(url: "https://github.com/D3cWork/gl-link-extensions", branch: "main"),
     ],
     targets: [
         .testTarget(name: "GlassyBatteryTests", dependencies: [

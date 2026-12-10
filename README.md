@@ -1,7 +1,7 @@
 # GlassyBattery for GL-Link
 
-A [GL-Link](https://github.com/DecKirin/gl-link-extensions) extension for the Mac: each
-router with a battery, in [GlassyBattery](https://github.com/DecKirin/AirBattery)'s menu bar,
+A [GL-Link](https://github.com/D3cWork/gl-link-extensions) extension for the Mac: each
+router with a battery, in [GlassyBattery](https://github.com/D3cWork/AirBattery)'s menu bar,
 widgets and CLI, and on your other Macs.
 
 | What GlassyBattery shows | From |
@@ -15,7 +15,7 @@ widgets and CLI, and on your other Macs.
 
 - **In GL-Link:** Settings → This Mac → App Extensions → Browse Extensions → GlassyBattery.
 - **Or by its file:** download `GlassyBattery-<version>.glext` from
-  [Releases](https://github.com/DecKirin/gl-link-glassybattery/releases) and open it.
+  [Releases](https://github.com/D3cWork/gl-link-glassybattery/releases) and open it.
 
 GL-Link asks first, and shows what the extension can do:
 
@@ -46,7 +46,7 @@ GL-Link already knows of the routers, and needs nothing on them.
 
 A Mac with Xcode's command line tools, and [`just`](https://github.com/casey/just) if you
 like. `gllink-ext` and the test fakes come from
-[GL-Link's extension SDK](https://github.com/DecKirin/gl-link-extensions), through
+[GL-Link's extension SDK](https://github.com/D3cWork/gl-link-extensions), through
 `Package.swift`.
 
 ```sh
@@ -69,5 +69,5 @@ gllink.d.ts             the script API, for your editor (`just types` refreshes 
 - **The icons** are drawn from GL-Link's own router symbols, by `just ext-icons` in GL-Link's
   repository.
 - **A release:** raise `version` in `manifest.json`, `just publish`, and send the entry it
-  writes to the [marketplace](https://github.com/DecKirin/gl-link-extensions/blob/main/MARKETPLACE.md).
+  writes to the [marketplace](https://github.com/D3cWork/gl-link-extensions/blob/main/MARKETPLACE.md).
   Releases are signed with the publisher's key; GL-Link takes updates only from the same key.
