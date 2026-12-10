@@ -7,7 +7,7 @@
   "symbol": "battery.75percent",
   "platforms": ["macos"],
   "author": "DecKirin",
-  "repo": "https://github.com/DecKirin/gl-link-glassybattery",
+  "repo": "https://github.com/D3cWork/gl-link-glassybattery",
   "host_api": 1,
   "main": "main.js",
   "permissions": {
