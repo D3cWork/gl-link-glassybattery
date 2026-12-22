@@ -39,6 +39,10 @@ GL-Link already knows of the routers, and needs nothing on them.
   again every 2 minutes. With GL-Link's window closed, it asks for a fresh read.
 - **When GlassyBattery says no:** blocked or removed there, it stops rather than undo your
   choice. **Reset Connection**, its one action, signs in again.
+- **Languages (1.4.0):** its status, action and summary follow GL-Link's language: English,
+  Simplified and Traditional Chinese, Japanese, Spanish and French, from
+  `GlassyBattery.ext/locales/<lang>.json` with `gllink.t()`. Host API 2: GL-Link with the
+  extension SDK's languages.
 
 `GlassyBattery.ext/main.js` is the whole of it.
 

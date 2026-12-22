@@ -51,7 +51,7 @@ function devices(routers, now) {
   const out = [];
   for (const r of routers) {
     if (!r.battery || r.updated == null || now - r.updated >= FRESH_MS) continue;
-    const base = r.name.trim().slice(0, 50) || (r.model ? r.model.name : "Router");
+    const base = r.name.trim().slice(0, 50) || (r.model ? r.model.name : gllink.t("Router"));
     let name = base;
     for (let n = 2; taken.has(name); n++) name = `${base} ${n}`;
     taken.add(name);
@@ -107,9 +107,9 @@ function show() {
   const listed = Object.values(sent).sort((a, b) => a.name.localeCompare(b.name));
   gllink.show(listed.map((d) => ({ title: d.name, value: `${d.level}%${d.charging ? " ⚡︎" : ""}` })));
   gllink.status(
-    listed.length === 0 ? "Connected. No router with a battery is answering."
-      : listed.length === 1 ? `Showing ${listed[0].name} in GlassyBattery.`
-      : `Showing ${listed.length} routers in GlassyBattery.`,
+    listed.length === 0 ? gllink.t("Connected. No router with a battery is answering.")
+      : listed.length === 1 ? gllink.t("Showing %@ in GlassyBattery.", listed[0].name)
+      : gllink.t("Showing %lld routers in GlassyBattery.", listed.length),
   );
 }
 
@@ -201,12 +201,12 @@ async function connect() {
   if (stopped) return;
   const found = await findServer();
   if (!found) {
-    gllink.status("Open GlassyBattery, and turn on BatteryBridge in its Settings.");
+    gllink.status(gllink.t("Open GlassyBattery, and turn on BatteryBridge in its Settings."));
     return retry(15000);
   }
   const t = await signIn(found);
   if (!t) {
-    gllink.status("GL-Link is blocked in GlassyBattery’s BatteryBridge settings.");
+    gllink.status(gllink.t("GL-Link is blocked in GlassyBattery’s BatteryBridge settings."));
     return retry(60000);
   }
   server = found;
@@ -222,7 +222,7 @@ async function connect() {
     if (socket !== s) return;
     closed();
     if (!stopped && retryTimer == null) {
-      gllink.status("Lost GlassyBattery; trying again…");
+      gllink.status(gllink.t("Lost GlassyBattery; trying again…"));
       retry(backoff);
       backoff = Math.min(backoff * 2, 60000);
     }
@@ -246,7 +246,7 @@ function handle(event) {
       keepAliveTimer = setInterval(() => readIfStale().then(() => push(true)), KEEP_ALIVE_MS);
       break;
     case "pending":
-      gllink.status("Waiting for you to approve GL-Link in GlassyBattery.");
+      gllink.status(gllink.t("Waiting for you to approve GL-Link in GlassyBattery."));
       break;
     case "revoked":
       // The token was reset in GlassyBattery: a new one, on the next try.
@@ -254,7 +254,7 @@ function handle(event) {
       restart(1000);
       break;
     case "blocked":
-      gllink.status("GL-Link is blocked in GlassyBattery’s BatteryBridge settings.");
+      gllink.status(gllink.t("GL-Link is blocked in GlassyBattery’s BatteryBridge settings."));
       restart(60000);
       break;
     case "removed":
@@ -263,7 +263,7 @@ function handle(event) {
       stopped = true;
       close();
       gllink.show([]);
-      gllink.status("Removed in GlassyBattery. Reset Connection adds GL-Link again.");
+      gllink.status(gllink.t("Removed in GlassyBattery. Reset Connection adds GL-Link again."));
       break;
     case "ack":
       delete inFlight[event.ref];
@@ -325,7 +325,7 @@ function retry(ms) {
 function failed(e) {
   console.warn(String(e));
   close();
-  gllink.status("Lost GlassyBattery; trying again…");
+  gllink.status(gllink.t("Lost GlassyBattery; trying again…"));
   retry(backoff);
   backoff = Math.min(backoff * 2, 60000);
 }
@@ -345,15 +345,15 @@ function reset() {
   retryTimer = null;
   close();
   gllink.show([]);
-  gllink.status("Resetting the connection…");
+  gllink.status(gllink.t("Resetting the connection…"));
   connect().catch(failed);
 }
 
 gllink.actions([
   {
     id: "reset",
-    title: "Reset Connection",
-    confirm: "GL-Link signs in to GlassyBattery again, with a new token. Your routers leave GlassyBattery for a moment, then come back.",
+    title: gllink.t("Reset Connection"),
+    confirm: gllink.t("GL-Link signs in to GlassyBattery again, with a new token. Your routers leave GlassyBattery for a moment, then come back."),
   },
 ]);
 gllink.on("action", (id) => {
@@ -370,5 +370,5 @@ gllink.on("stop", () => {
   close();
 });
 
-gllink.status("Looking for GlassyBattery…");
+gllink.status(gllink.t("Looking for GlassyBattery…"));
 connect().catch(failed);
