@@ -49,6 +49,29 @@ final class GlassyBatteryTests: XCTestCase {
         socket.sent.filter { $0["op"] as? String == "upsert" }.compactMap { $0["device"] as? [String: Any] }
     }
 
+    /// Every text it says, in every language GL-Link has, with the same values to fill.
+    func testSpeaksEveryLanguage() throws {
+        let script = try String(contentsOf: Self.package.appendingPathComponent("main.js"), encoding: .utf8)
+        let keys = try NSRegularExpression(pattern: #"gllink\.t\("((?:[^"\\]|\\.)*)""#)
+            .matches(in: script, range: NSRange(script.startIndex..., in: script))
+            .map { String(script[Range($0.range(at: 1), in: script)!]) }
+        XCTAssertGreaterThan(keys.count, 10)
+        let words = ExtensionWords(package: Self.package)
+        XCTAssertEqual(words.available, ExtensionWords.languages)
+        func specifiers(_ s: String) -> Int { s.components(separatedBy: "%").count - 1 }
+        for lang in ExtensionWords.languages {
+            let file = Self.package.appendingPathComponent("locales/\(lang).json")
+            let map = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+            for key in keys {
+                XCTAssertNotNil(map[key], "\(key) in \(lang)")
+                let said = words.say(key, ["2"], count: 2, in: lang)
+                XCTAssertEqual(specifiers(said), 0, "\(key) in \(lang) left a specifier")
+            }
+        }
+        XCTAssertEqual(words.say("Showing %lld routers in GlassyBattery.", ["3"], count: 3, in: "fr"),
+                       "3 routeurs s’affichent dans GlassyBattery.")
+    }
+
     func testListsRoutersWithTheirModelsIcon() async throws {
         let network = Self.bridge(icons: true)
         let (context, mudi) = Self.routers()

@@ -1,0 +1,19 @@
+{
+  "Connected. No router with a battery is answering.": "Connecté. Aucun routeur avec batterie ne répond.",
+  "GL-Link is blocked in GlassyBattery’s BatteryBridge settings.": "GL-Link est bloqué dans les réglages BatteryBridge de GlassyBattery.",
+  "GL-Link signs in to GlassyBattery again, with a new token. Your routers leave GlassyBattery for a moment, then come back.": "GL-Link se reconnecte à GlassyBattery avec un nouveau jeton. Vos routeurs quittent GlassyBattery un instant, puis reviennent.",
+  "Looking for GlassyBattery…": "Recherche de GlassyBattery…",
+  "Lost GlassyBattery; trying again…": "GlassyBattery perdu ; nouvelle tentative…",
+  "Open GlassyBattery, and turn on BatteryBridge in its Settings.": "Ouvrez GlassyBattery et activez BatteryBridge dans ses Réglages.",
+  "Removed in GlassyBattery. Reset Connection adds GL-Link again.": "Retiré dans GlassyBattery. « Réinitialiser la connexion » ajoute à nouveau GL-Link.",
+  "Reset Connection": "Réinitialiser la connexion",
+  "Resetting the connection…": "Réinitialisation de la connexion…",
+  "Router": "Routeur",
+  "Showing %@ in GlassyBattery.": "%@ s’affiche dans GlassyBattery.",
+  "Showing %lld routers in GlassyBattery.": {
+    "one": "%lld routeur s’affiche dans GlassyBattery.",
+    "other": "%lld routeurs s’affichent dans GlassyBattery."
+  },
+  "Shows your routers’ batteries in GlassyBattery: its menu bar, widgets and your other Macs.": "Affiche la batterie de vos routeurs dans GlassyBattery : sa barre des menus, ses widgets et vos autres Mac.",
+  "Waiting for you to approve GL-Link in GlassyBattery.": "En attente de votre approbation de GL-Link dans GlassyBattery."
+}

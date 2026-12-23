@@ -1,0 +1,18 @@
+{
+  "Connected. No router with a battery is answering.": "已連線。沒有帶電池的路由器回應。",
+  "GL-Link is blocked in GlassyBattery’s BatteryBridge settings.": "GL-Link 在 GlassyBattery 的 BatteryBridge 設定中被封鎖了。",
+  "GL-Link signs in to GlassyBattery again, with a new token. Your routers leave GlassyBattery for a moment, then come back.": "GL-Link 會用新的權杖重新登入 GlassyBattery。你的路由器會從 GlassyBattery 中短暫消失，然後回來。",
+  "Looking for GlassyBattery…": "正在尋找 GlassyBattery⋯",
+  "Lost GlassyBattery; trying again…": "與 GlassyBattery 的連線中斷；正在重試⋯",
+  "Open GlassyBattery, and turn on BatteryBridge in its Settings.": "打開 GlassyBattery，並在其設定中開啟 BatteryBridge。",
+  "Removed in GlassyBattery. Reset Connection adds GL-Link again.": "已在 GlassyBattery 中移除。「重置連線」可重新加入 GL-Link。",
+  "Reset Connection": "重置連線",
+  "Resetting the connection…": "正在重置連線⋯",
+  "Router": "路由器",
+  "Showing %@ in GlassyBattery.": "正在 GlassyBattery 中顯示 %@。",
+  "Showing %lld routers in GlassyBattery.": {
+    "other": "正在 GlassyBattery 中顯示 %lld 台路由器。"
+  },
+  "Shows your routers’ batteries in GlassyBattery: its menu bar, widgets and your other Macs.": "在 GlassyBattery 中顯示路由器的電量：選單列、小工具和你的其他 Mac。",
+  "Waiting for you to approve GL-Link in GlassyBattery.": "等待你在 GlassyBattery 中核准 GL-Link。"
+}
